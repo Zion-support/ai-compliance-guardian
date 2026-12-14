@@ -1,1 +1,37 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>AI Compliance Guardian</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;background:#0d1117;color:#e6edf3;max-width:720px;margin:auto;padding:2rem}h1{color:#58a6ff}a{color:#58a6ff}input{padding:.5rem;width:120px}button{background:#1f6feb;color:#fff;border:0;padding:.6rem 1rem;border-radius:8px}#out{margin-top:1rem;background:#161b22;padding:1rem;border-radius:8px;white-space:pre-wrap}</style></head><body><h1>🦉 AI Compliance Guardian</h1><p>Estimate the effort automation saves your compliance team.</p><label>Controls monitored: <input id="c" type="number" value="120"></label> <label>Hours/control/mo (manual): <input id="h" type="number" value="2"></label> <label>Loaded hourly cost ($): <input id="r" type="number" value="85"></label> <button onclick="go()">Calculate</button><div id="out"></div><script>function go(){const g=id=>+document.getElementById(id).value;const hrs=g('c')*g('h'),save=Math.round(hrs*0.8);document.getElementById('out').textContent=`Manual effort: ${hrs}h/mo = $${(hrs*g('r')).toLocaleString()}/mo\nWith automation (80% reduction): save ${save}h = $${(save*g('r')).toLocaleString()}/mo\nAnnual: $${(save*g('r')*12).toLocaleString()}\n+ Audit prep time cut from weeks to days\n\nDeploy Compliance Guardian: commercial@ziontechgroup.com`}</script><p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/ai-compliance-guardian">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-compliance-monitor/">Compliance Monitor</a></p></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time spent on internal controls | Zion Tech Group</title>
+<meta name="description" content="Estimate the value of staff time freed by a change in how you document each control. Keep the number of controls constant.">
+<link rel="canonical" href="https://ziontechgroup.com/ai-compliance-guardian/">
+<link rel="alternate" hreflang="en" href="https://ziontechgroup.com/ai-compliance-guardian/">
+<link rel="alternate" hreflang="pt-BR" href="https://ziontechgroup.com/ai-compliance-guardian/pt/">
+<link rel="alternate" hreflang="es" href="https://ziontechgroup.com/ai-compliance-guardian/es/">
+<link rel="alternate" hreflang="fr" href="https://ziontechgroup.com/ai-compliance-guardian/fr/">
+<link rel="alternate" hreflang="de" href="https://ziontechgroup.com/ai-compliance-guardian/de/">
+<link rel="alternate" hreflang="x-default" href="https://ziontechgroup.com/ai-compliance-guardian/">
+<link rel="stylesheet" href="/zion-app-network/assets/network-guides.css">
+<link rel="stylesheet" href="/ai-compliance-guardian/compare.css">
+<script src="/ai-compliance-guardian/compare.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/en/">Zion Tech Group</a><nav>
+<a href="/zion-app-network/projects-en.html#p-ai-compliance-guardian">Network directory</a>
+<a href="/en/discovery/#dq">Free Discovery</a></nav></div>
+<nav class="wrap languages" aria-label="Language"><a href="/ai-compliance-guardian/" lang="en" hreflang="en" aria-current="page">English</a><a href="/ai-compliance-guardian/pt/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="/ai-compliance-guardian/es/" lang="es" hreflang="es">Español</a><a href="/ai-compliance-guardian/fr/" lang="fr" hreflang="fr">Français</a><a href="/ai-compliance-guardian/de/" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main class="wrap" id="main"><p class="eyebrow">Scenario calculators</p><h1>Time spent on internal controls</h1><p class="lead">Estimate the value of staff time freed by a change in how you document each control. Keep the number of controls constant.</p>
+<details id="task-example" open><summary>Worked example</summary><p>120 controls at two hours each take 240 hours. Cutting that time by 25% frees 60 hours. At USD 85 per hour, that time is valued at USD 5,100 per month.</p></details>
+<div class="review"><form hidden autocomplete="off" novalidate><h2>Monthly inputs</h2>
+<div class="fields"><label>Controls per month<input type="number" min="0" max="1000000" step="1" inputmode="numeric" value="120" required><small>0 – 1000000</small></label>
+<label>Hours per control<input type="number" min="0" max="744" step="0.01" inputmode="decimal" value="2" required><small>0 – 744</small></label>
+<label>Full hourly cost (USD)<input type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="85" required><small>0 – 100000</small></label>
+<label>Relative reduction to test (%)<input type="number" min="0" max="100" step="0.01" inputmode="decimal" value="25" required><small>0 – 100</small></label>
+</div>
+<div class="controls"><button type="submit">Calculate</button><button type="reset">Reset example</button></div>
+<p role="alert" hidden>Check the highlighted values. Use numbers within the indicated ranges.</p><p>Your values stay in this tab. These examples use fictional inputs.</p></form>
+<section hidden id="results" tabindex="-1"><h2>Monthly comparison</h2>
+<table><thead><tr><th scope="col">Result</th><th scope="col">Hours</th><th scope="col">Cost (USD)</th></tr></thead>
+<tbody><tr><th scope="row">Current</th><td></td><td></td></tr><tr><th scope="row">Scenario</th><td></td><td></td></tr><tr><th scope="row">Difference</th><td></td><td></td></tr></tbody></table>
+<p>Difference · 12 equal months<br><strong id="year"></strong></p><p>Time freed only reduces spending if paid hours or other costs fall. Check the quality of the evidence after the change.</p><p>Change the percentage to test your own assumption. Implementation costs are excluded.</p>
+<button type="button" id="print">Print comparison</button></section></div>
+<nav class="more"><a href="/zion-app-network/lab/en/vendor-risk-scorecard.html">Review vendor risk</a><a href="/zion-app-network/collections-en.html#sept25-compliance">Privacy and governance</a>
+<a href="https://github.com/Zion-support/ai-compliance-guardian">View source</a></nav></main></body></html>
